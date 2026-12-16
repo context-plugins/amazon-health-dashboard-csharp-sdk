@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -52,6 +52,30 @@ catch (ApiException<DescribeAffectedAccountsForOrganizationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeAffectedAccountsForOrganizationAsResult(
+    new DescribeAffectedAccountsForOrganizationOperationRequest
+    {
+        XAmzTarget = XAmzTarget.AwsHealth20160804DescribeAffectedAccountsForOrganization,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -70,6 +94,8 @@ catch (ApiException<DescribeAffectedAccountsForOrganizationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeAffectedAccountsForOrganizationError](src/AmazonHealthDashboard/Errors/DescribeAffectedAccountsForOrganizationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAffectedAccountsForOrganizationError&gt;&gt; DescribeAffectedAccountsForOrganizationAsResult(DescribeAffectedAccountsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -120,6 +146,30 @@ catch (ApiException<DescribeAffectedEntitiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeAffectedEntitiesAsResult(
+    new DescribeAffectedEntitiesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeAffectedEntities.AwsHealth20160804DescribeAffectedEntities,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -138,6 +188,8 @@ catch (ApiException<DescribeAffectedEntitiesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeAffectedEntitiesError](src/AmazonHealthDashboard/Errors/DescribeAffectedEntitiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAffectedEntitiesError&gt;&gt; DescribeAffectedEntitiesAsResult(DescribeAffectedEntitiesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -189,6 +241,30 @@ catch (ApiException<DescribeAffectedEntitiesForOrganizationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeAffectedEntitiesForOrganizationAsResult(
+    new DescribeAffectedEntitiesForOrganizationOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeAffectedEntitiesForOrganization.AwsHealth20160804DescribeAffectedEntitiesForOrganization,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -207,6 +283,8 @@ catch (ApiException<DescribeAffectedEntitiesForOrganizationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeAffectedEntitiesForOrganizationError](src/AmazonHealthDashboard/Errors/DescribeAffectedEntitiesForOrganizationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAffectedEntitiesForOrganizationError&gt;&gt; DescribeAffectedEntitiesForOrganizationAsResult(DescribeAffectedEntitiesForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -254,6 +332,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeEntityAggregatesAsResult(
+    new DescribeEntityAggregatesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeEntityAggregates.AwsHealth20160804DescribeEntityAggregates,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -272,6 +371,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonHealthDashboard/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEntityAggregatesAsResult(DescribeEntityAggregatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -322,6 +423,30 @@ catch (ApiException<DescribeEventAggregatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeEventAggregatesAsResult(
+    new DescribeEventAggregatesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeEventAggregates.AwsHealth20160804DescribeEventAggregates,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -340,6 +465,8 @@ catch (ApiException<DescribeEventAggregatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeEventAggregatesError](src/AmazonHealthDashboard/Errors/DescribeEventAggregatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventAggregatesError&gt;&gt; DescribeEventAggregatesAsResult(DescribeEventAggregatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -390,6 +517,30 @@ catch (ApiException<DescribeEventDetailsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeEventDetailsAsResult(
+    new DescribeEventDetailsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeEventDetails.AwsHealth20160804DescribeEventDetails,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -408,6 +559,8 @@ catch (ApiException<DescribeEventDetailsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeEventDetailsError](src/AmazonHealthDashboard/Errors/DescribeEventDetailsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventDetailsError&gt;&gt; DescribeEventDetailsAsResult(DescribeEventDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -459,6 +612,30 @@ catch (ApiException<DescribeEventDetailsForOrganizationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeEventDetailsForOrganizationAsResult(
+    new DescribeEventDetailsForOrganizationOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeEventDetailsForOrganization.AwsHealth20160804DescribeEventDetailsForOrganization,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -477,6 +654,8 @@ catch (ApiException<DescribeEventDetailsForOrganizationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeEventDetailsForOrganizationError](src/AmazonHealthDashboard/Errors/DescribeEventDetailsForOrganizationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventDetailsForOrganizationError&gt;&gt; DescribeEventDetailsForOrganizationAsResult(DescribeEventDetailsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -527,6 +706,30 @@ catch (ApiException<DescribeEventTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeEventTypesAsResult(
+    new DescribeEventTypesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeEventTypes.AwsHealth20160804DescribeEventTypes,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -545,6 +748,8 @@ catch (ApiException<DescribeEventTypesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeEventTypesError](src/AmazonHealthDashboard/Errors/DescribeEventTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventTypesError&gt;&gt; DescribeEventTypesAsResult(DescribeEventTypesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -595,6 +800,29 @@ catch (ApiException<DescribeEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeEventsAsResult(new DescribeEventsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeEvents.AwsHealth20160804DescribeEvents,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -613,6 +841,8 @@ catch (ApiException<DescribeEventsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeEventsError](src/AmazonHealthDashboard/Errors/DescribeEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventsError&gt;&gt; DescribeEventsAsResult(DescribeEventsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -664,6 +894,30 @@ catch (ApiException<DescribeEventsForOrganizationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeEventsForOrganizationAsResult(
+    new DescribeEventsForOrganizationOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeEventsForOrganization.AwsHealth20160804DescribeEventsForOrganization,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -682,6 +936,8 @@ catch (ApiException<DescribeEventsForOrganizationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeEventsForOrganizationError](src/AmazonHealthDashboard/Errors/DescribeEventsForOrganizationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventsForOrganizationError&gt;&gt; DescribeEventsForOrganizationAsResult(DescribeEventsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -730,6 +986,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DescribeHealthServiceStatusForOrganizationAsResult(
+    new DescribeHealthServiceStatusForOrganizationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeHealthServiceStatusForOrganization.AwsHealth20160804DescribeHealthServiceStatusForOrganization,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -748,6 +1025,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonHealthDashboard/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeHealthServiceStatusForOrganizationAsResult(DescribeHealthServiceStatusForOrganizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -799,6 +1078,30 @@ catch (ApiException<DisableHealthServiceAccessForOrganizationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.DisableHealthServiceAccessForOrganizationAsResult(
+    new DisableHealthServiceAccessForOrganizationRequest
+    {
+        XAmzTarget = XAmzTargetDisableHealthServiceAccessForOrganization.AwsHealth20160804DisableHealthServiceAccessForOrganization,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -817,6 +1120,8 @@ catch (ApiException<DisableHealthServiceAccessForOrganizationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DisableHealthServiceAccessForOrganizationError](src/AmazonHealthDashboard/Errors/DisableHealthServiceAccessForOrganizationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisableHealthServiceAccessForOrganizationError&gt;&gt; DisableHealthServiceAccessForOrganizationAsResult(DisableHealthServiceAccessForOrganizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -868,6 +1173,30 @@ catch (ApiException<EnableHealthServiceAccessForOrganizationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsHealthApisAndNotifications.EnableHealthServiceAccessForOrganizationAsResult(
+    new EnableHealthServiceAccessForOrganizationRequest
+    {
+        XAmzTarget = XAmzTargetEnableHealthServiceAccessForOrganization.AwsHealth20160804EnableHealthServiceAccessForOrganization,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -886,6 +1215,8 @@ catch (ApiException<EnableHealthServiceAccessForOrganizationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[EnableHealthServiceAccessForOrganizationError](src/AmazonHealthDashboard/Errors/EnableHealthServiceAccessForOrganizationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EnableHealthServiceAccessForOrganizationError&gt;&gt; EnableHealthServiceAccessForOrganizationAsResult(EnableHealthServiceAccessForOrganizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -938,6 +1269,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEntityAggregatesForOrganizationAsResult(
+    new DescribeEntityAggregatesForOrganizationOperationRequest
+    {
+        XAmzTarget = XAmzTargetAwsHealthApIsAndNotificationsOperationsApi.AwsHealth20160804DescribeEntityAggregatesForOrganization,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -956,6 +1308,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonHealthDashboard/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEntityAggregatesForOrganizationAsResult(DescribeEntityAggregatesForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1006,6 +1360,29 @@ catch (ApiException<DescribeServiceLifecycleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeServiceLifecycleAsResult(new DescribeServiceLifecycleOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeServiceLifecycle.AwsHealth20160804DescribeServiceLifecycle,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1024,6 +1401,8 @@ catch (ApiException<DescribeServiceLifecycleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonHealthDashboard/Core/Exceptions/ApiException.cs)&lt;[DescribeServiceLifecycleError](src/AmazonHealthDashboard/Errors/DescribeServiceLifecycleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeServiceLifecycleError&gt;&gt; DescribeServiceLifecycleAsResult(DescribeServiceLifecycleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

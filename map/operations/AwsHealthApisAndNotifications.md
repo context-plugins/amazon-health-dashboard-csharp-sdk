@@ -12,6 +12,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeAffectedAccountsForOrganization(DescribeAffectedAccountsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAffectedAccountsForOrganizationError>> DescribeAffectedAccountsForOrganizationAsResult(DescribeAffectedAccountsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAffectedAccountsForOrganizationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeAffectedEntities(DescribeAffectedEntitiesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAffectedEntitiesError>> DescribeAffectedEntitiesAsResult(DescribeAffectedEntitiesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAffectedEntitiesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeAffectedEntitiesForOrganization(DescribeAffectedEntitiesForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAffectedEntitiesForOrganizationError>> DescribeAffectedEntitiesForOrganizationAsResult(DescribeAffectedEntitiesForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAffectedEntitiesForOrganizationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeEntityAggregates(DescribeEntityAggregatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeEntityAggregatesAsResult(DescribeEntityAggregatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -70,6 +74,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeEventAggregates(DescribeEventAggregatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEventAggregatesError>> DescribeEventAggregatesAsResult(DescribeEventAggregatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEventAggregatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeEventDetails(DescribeEventDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEventDetailsError>> DescribeEventDetailsAsResult(DescribeEventDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEventDetailsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -100,6 +106,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeEventDetailsForOrganization(DescribeEventDetailsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEventDetailsForOrganizationError>> DescribeEventDetailsForOrganizationAsResult(DescribeEventDetailsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEventDetailsForOrganizationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +122,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeEventTypes(DescribeEventTypesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEventTypesError>> DescribeEventTypesAsResult(DescribeEventTypesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEventTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -130,6 +138,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeEvents(DescribeEventsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEventsError>> DescribeEventsAsResult(DescribeEventsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -145,6 +154,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeEventsForOrganization(DescribeEventsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEventsForOrganizationError>> DescribeEventsForOrganizationAsResult(DescribeEventsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEventsForOrganizationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -160,6 +170,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DescribeHealthServiceStatusForOrganization(DescribeHealthServiceStatusForOrganizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeHealthServiceStatusForOrganizationAsResult(DescribeHealthServiceStatusForOrganizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -173,6 +184,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `DisableHealthServiceAccessForOrganization(DisableHealthServiceAccessForOrganizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DisableHealthServiceAccessForOrganizationError>> DisableHealthServiceAccessForOrganizationAsResult(DisableHealthServiceAccessForOrganizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisableHealthServiceAccessForOrganizationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -188,6 +200,7 @@ Accessor: `client.AwsHealthApisAndNotifications` · Source: `src/AmazonHealthDas
 - **Signature**: `EnableHealthServiceAccessForOrganization(EnableHealthServiceAccessForOrganizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, EnableHealthServiceAccessForOrganizationError>> EnableHealthServiceAccessForOrganizationAsResult(EnableHealthServiceAccessForOrganizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EnableHealthServiceAccessForOrganizationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

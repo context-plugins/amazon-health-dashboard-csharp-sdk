@@ -12,8 +12,9 @@ public record DescribeEventAggregatesRequest
     /// <summary>
     /// The only currently supported value is eventTypeCategory.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("aggregateField")]
-    public string AggregateField { get; } = "eventTypeCategory";
+    public string AggregateField { get; private init; } = "eventTypeCategory";
 
     /// <summary>
     /// The maximum number of items to return in one batch, between 10 and 100, inclusive.
